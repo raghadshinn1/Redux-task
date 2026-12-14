@@ -26,7 +26,7 @@ function Cart() {
           <div className="cart-item" key={item.id}>
             <div>
               <h3>{item.name}</h3>
-              <p>${item.price} × {item.quantity}</p>
+              <p>{item.price.toFixed(2)} JD × {item.quantity}</p>
             </div>
             <button
               className="remove-button"
@@ -41,7 +41,7 @@ function Cart() {
 
       <div className="cart-total">
         <span>الإجمالي</span>
-        <strong>${total}</strong>
+        <strong>{total.toFixed(2)} JD</strong>
       </div>
     </aside>
   );

@@ -1,12 +1,7 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { addToCart } from "../data/cartSlice";
-
-const products = [
-  { id: 1, name: "Laptop", price: 500 },
-  { id: 2, name: "Mouse", price: 20 },
-  { id: 3, name: "Keyboard", price: 50 },
-];
+import { menu } from "../data/menu";
 
 function Menu() {
   const dispatch = useDispatch();
@@ -14,8 +9,10 @@ function Menu() {
   // Local state
   const [search, setSearch] = useState("");
 
-  const filteredProducts = products.filter((product) =>
-    product.name.toLowerCase().includes(search.toLowerCase())
+  const filteredProducts = menu.filter((product) =>
+    `${product.name} ${product.category}`
+      .toLowerCase()
+      .includes(search.toLowerCase())
   );
 
   return (
@@ -34,8 +31,9 @@ function Menu() {
       <div className="product-grid">
         {filteredProducts.map((product) => (
           <article className="product-card" key={product.id}>
+            <span className="product-category">{product.category}</span>
             <h3>{product.name}</h3>
-            <p className="product-price">${product.price}</p>
+            <p className="product-price">{product.price.toFixed(2)} JD</p>
             <button
               className="add-button"
               onClick={() => dispatch(addToCart(product))}

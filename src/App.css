@@ -259,6 +259,13 @@
   padding: 16px;
 }
 
+.product-category {
+  width: fit-content;
+  margin-bottom: 8px;
+  color: #6b7280;
+  font-size: 12px;
+}
+
 .product-card h3 {
   margin: 0 0 8px;
 }
