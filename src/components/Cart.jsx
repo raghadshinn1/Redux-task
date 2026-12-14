@@ -6,7 +6,11 @@ import {
 } from "../data/selectors";
 
 function Cart() {
-  const items = useSelector((state) => state.cart.items);
+  // PLANNED MISTAKE: This creates a new array and triggers the selector stability warning.
+  const items = useSelector((state) =>
+    state.cart.items.filter((item) => item.quantity > 0)
+  );
+  // const items = useSelector((state) => state.cart.items);
 
   const count = useSelector(selectCartCount);
 
